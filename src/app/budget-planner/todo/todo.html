@@ -1,0 +1,77 @@
+<div class="navbar">
+  <h2>Transactions</h2>
+</div>
+
+<div class="main-container">
+  <div class="container">
+    <h2>Transactions</h2>
+    <form [formGroup]="todoForm" (ngSubmit)="saveTask()">
+      <div class="form-group">
+        <select formControlName="month" id="month" class="form-control" (change)="onChange($event)">
+          <option value="" disabled>Select Month</option>
+          <option value="january">janurary</option>
+          <option value="february">february</option>
+          <option value="march">march</option>
+        </select>
+        <div class="">
+          Total Transactions for {{ selectedMonth }} : $ {{ calculateTotalAmount(selectedMonth) }}
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="flex flex-col">
+          <label for="task">Task</label>
+          <input
+            type="text"
+            formControlName="task"
+            id="task"
+            class="form-control"
+            placeholder="Enter Task"
+            [class.diabled-dropdown]="!monthSelected"
+          />
+        </div>
+        <div class="flex flex-col">
+          <label for="amount">Amount</label>
+          <input
+            type="number"
+            formControlName="amount"
+            id="amount"
+            class="form-control"
+            placeholder="Enter Amount"
+            [class.diabled-dropdown]="!monthSelected"
+            min="0"
+          />
+        </div>
+      </div>
+      <button class="btn-add" type="submit">Add Transaction</button>
+    </form>
+
+    <hr class="my-20" />
+    <div
+      class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default"
+    >
+      <table class="w-full text-sm text-left rtl:text-right text-body rounded-md">
+        <thead class="bg-[#60a0a0] border-b border-default text-white">
+          <tr>
+            <th class="px-6 py-3 font-medium">Task</th>
+            <th class="px-6 py-3 font-medium">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            class="odd:bg-neutral-primary even:bg-neutral-secondary-soft border-b border-default cursor-pointer hover:bg-neutral-primary-soft"
+            (click)="toggleTaskCompletion(todotrans)"
+            [class.completed-task]="todotrans.completed"
+            *ngFor="let todotrans of getFilteredTasks()"
+          >
+            <td  class="px-6 py-4">{{ todotrans.task }}</td>
+            <td class="px-6 py-4">{{ todotrans.amount }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="flex justify-between items-center">
+      <button class="btn-add my-2" (click)="onBack()">Back</button>
+      <button class="btn-add my-2" (click)="saveForm()">Save</button>
+    </div>
+  </div>
+</div>

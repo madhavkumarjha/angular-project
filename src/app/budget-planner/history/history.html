@@ -1,0 +1,42 @@
+<app-side-nav></app-side-nav>
+<div class="container">
+  <h1 class="text-2xl font-bold mb-4">Transaction History</h1>
+  <form [formGroup]="expensesHistory">
+    <div class="form-group">
+      <select formControlName="month" id="month" class="form-control" (change)="onChange($event)">
+        <option value="" disabled>Select Month</option>
+        <option value="january">janurary</option>
+        <option value="february">february</option>
+        <option value="march">march</option>
+      </select>
+      <div class="">
+        Total Transactions for {{ selectedMonth }} : $ {{ calculateTotal(selectedMonth) }}
+      </div>
+    </div>
+  </form>
+      <hr class="my-0" />
+  <h2 class="text-xl font-semibold capitalize">Transaction History List for {{ selectedMonth }} </h2>
+      <div
+      class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default"
+    >
+      <table class="w-full text-sm text-left rtl:text-right text-body rounded-md">
+        <thead class="bg-[#60a0a0] border-b border-default text-white">
+          <tr>
+            <th class="px-6 py-3 font-medium">Transaction Type</th>
+            <th class="px-6 py-3 font-medium">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            class="odd:bg-neutral-primary even:bg-neutral-secondary-soft border-b border-default cursor-pointer hover:bg-neutral-primary-soft"
+            
+            *ngFor="let todotrans of getFilteredHistory()"
+          >
+            <td  class="px-6 py-4">{{ todotrans.category }}</td>
+            <td class="px-6 py-4">{{ todotrans.amount }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+     <button class="btn-add my-2" (click)="onBack()">Back</button>
+</div>

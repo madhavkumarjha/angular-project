@@ -1,0 +1,21 @@
+<div class="navbar mx-2 rounded-2xl">
+  <h1>Code Fusion Hub</h1>
+</div>
+<div class="">
+  <div
+    class="toggle-row fixed top-2 bg-white rounded-full px-2 py-1.5 left-4 flex items-center justify-center cursor-pointer z-50"
+    (click)="toggleSlideOut()"
+  >
+    <mat-icon>menu</mat-icon>
+  </div>
+</div>
+
+<div class="slide-out-panel" [class.slide-out]="isSlideOut">
+    <div class="slide-out-content">
+        <h3 class="nav">Budeget Planner</h3>
+        <p class="edit-col" (click)="onDashboard()">Dashboard</p>
+        <p class="edit-col" (click)="onProfile()">Profile</p>
+        <p class="edit-col" (click)="onHistory()">History</p>
+        <p class="edit-col" (click)="onLogout()">Logout</p>
+    </div>
+</div>

@@ -1,0 +1,71 @@
+.navbar {
+    background:linear-gradient(135deg,#008080,#80ced6);
+    padding: 1rem .2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* border-radius: 0.2rem; */
+    color: #fff;
+}
+
+.toggle-row {
+    z-index: 1100; /* Higher than the sidebar's 1000 */
+}
+
+.toggle-row mat-icon{
+    font-size: 24px;
+    color: #008080;
+    /* display: block; */
+}
+
+
+
+/* Fixed spelling to match HTML: "panel" */
+.slide-out-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 250px;
+    background: linear-gradient(135deg,#008080,#80ced6);
+    transition: transform 0.3s ease-out;
+    z-index: 1000;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    
+    /* Start HIDDEN (off-screen to the left) */
+    transform: translateX(-100%);
+}
+
+/* When the [class.slide-out] is true, move it into view */
+.slide-out-panel.slide-out {
+    transform: translateX(0);
+}
+
+
+.slide-out-content{
+    margin-top: 80px;
+    padding: 20px;
+}
+
+.edit-col{
+    color: black;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: #fff;
+    margin-bottom: 10px;
+}
+
+.edit-col:hover{
+    color: #008080;
+}
+
+.nav{
+    margin-bottom: 10px;
+    text-align: center;
+    justify-content: center;
+    background-color: #87dcdc;
+}

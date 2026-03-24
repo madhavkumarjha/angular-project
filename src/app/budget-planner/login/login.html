@@ -1,0 +1,67 @@
+<div class="navbar mx-1 my-1">
+  <h2 class="uppercase font-semibold">expense tracker</h2>
+</div>
+
+<div class="login-container">
+  <!-- login -->
+  <form *ngIf="activeForm === 'login'" [formGroup]="loginForm" (ngSubmit)="login()">
+    <h2 class="text-center font-semibold underline">Login</h2>
+    <input
+      type="email"
+      class="w-full border-b border-gray-400 focus:outline-none px-2 py-1 mb-2"
+      formControlName="email"
+      placeholder="email"
+    />
+    <input
+      type="password"
+      class="w-full border-b border-gray-400 focus:outline-none px-2 py-1"
+      formControlName="password"
+      placeholder="password"
+    />
+    <button
+      type="submit"
+      class="px-2 py-2 w-full mt-2 rounded-lg hover:bg-[#80ced6] border border-[#008080] text-[#008080] hover:text-white hover:border-none mb-2"
+    >
+      Login
+    </button>
+
+    <p (click)="toggleForm('register')" class="text-sm text-center">
+      Don't have an account ?
+      <span class="hover:underline cursor-pointer text-blue-600">Register</span>
+    </p>
+  </form>
+
+  <!-- register -->
+  <form *ngIf="activeForm === 'register'" [formGroup]="registerForm" (ngSubmit)="register()">
+    <h2 class="text-center font-semibold underline">Register</h2>
+    <input
+      type="text"
+      class="w-full border-b border-gray-400 focus:outline-none px-2 py-1 my-2"
+      formControlName="name"
+      placeholder="your name"
+    />
+    <input
+      type="email"
+      class="w-full border-b border-gray-400 focus:outline-none px-2 py-1 mb-2"
+      formControlName="email"
+      placeholder="email"
+    />
+    <input
+      type="password"
+      class="w-full border-b border-gray-400 focus:outline-none px-2 py-1"
+      formControlName="password"
+      placeholder="password"
+    />
+    <button
+      type="submit"
+      class="px-2 py-2 w-full mt-2 rounded-lg hover:bg-[#80ced6] border border-[#008080] text-[#008080] hover:text-white hover:border-none mb-2"
+    >
+      Register
+    </button>
+
+    <p (click)="toggleForm('login')" class="text-sm text-center">
+      Already have an account ?
+      <span class="hover:underline cursor-pointer text-blue-600">Login</span>
+    </p>
+  </form>
+</div>

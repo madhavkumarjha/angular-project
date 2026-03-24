@@ -1,0 +1,25 @@
+<app-side-nav></app-side-nav>
+<div class="profile-container">
+  <h1>Profile</h1>
+  <div class="profile-content">
+    <div class="profile-section">
+      <h2>Personal Information</h2>
+      <p><strong>Name:</strong> {{ user.name }}</p>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <p><strong>Phone:</strong> {{ user.phone }}</p>
+    </div>
+    <div class="profile-section">
+      <h2>Account Settings</h2>
+      <p><strong>Username:</strong> {{ user.username }}</p>
+      <p><strong>Member Since:</strong> {{ user.memberSince | date }}</p>
+    </div>
+    <div class="profile-section">
+      <h2>Budget Preferences</h2>
+      <p><strong>Currency:</strong> {{ user.currency }}</p>
+      <p>
+        <strong>Default Budget Limit:</strong>
+        {{ user.defaultBudgetLimit | currency: user.currency }}
+      </p>
+    </div>
+  </div>
+</div>
